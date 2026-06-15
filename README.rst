@@ -151,12 +151,9 @@ The following are not changeable from the user interface:
 - webui_pdfposition (0) if this is set, the download operation of a result pdf document will be
   modified to try and use the browser support for positionning the document at a given page and with
   a preset search term. This is done by redirecting the browser and has several consequences:
-  * By default, we reuse the current window, so that you will have to use a middle click for opening
-    a new one, or use the Back button.
-  * This uses a temporary file created in TMPDIR or RECOLL_TMPDIR, and we have no way to know when
-    to delete it, so you will need to arrange for cleaning up the directory from time to time.
-  * This allows downloading files from the temporary directory. A check is done on the file name
-    (rcltmp*).
+   - By default, we reuse the current window, so that you will have to use a middle click for opening a new one, or use the Back button.
+   - This uses a temporary file created in TMPDIR or RECOLL_TMPDIR, and we have no way to know when to delete it, so you will need to arrange for cleaning up the directory from time to time.
+   - This allows downloading files from the temporary directory. A check is done on the file name (rcltmp*).
 
 Running the indexer
 -------------------
