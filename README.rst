@@ -13,8 +13,10 @@ python3-waitress module which must be installed. This makes
 webui-standalone quite suitable for moderate multiaccess loads with no
 authentication needs.
 
-An updated version of the original doc follows.
+It used to be that the package had no releases and that people would just clone the git repo. After
+introducing an ennoying bug in a commit, we now have hopefully stable releases, please use one.
 
+An updated version of the original doc follows.
 
 **Recoll WebUI** is a Python-based web interface for the **Recoll** text search
 tool for Unix/Linux.
@@ -69,7 +71,9 @@ Environment variables:
 - `RECOLL_CONFDIR` the recoll configuration directory. This is overriden by a -c option.
 - `RECOLL_EXTRACONFDIRS` a space-separated list of external indexes to query in addition to the main
   one.
-
+- `RECOLL_TMPDIR` a place to create temporary copies of documents. `TMPDIR` or '/tmp' is used if
+  this is not set, but it is preferrable to set it, especially if you use the webui_pdfposition
+  feature (see further).
 
 Run as WSGI/CGI
 ---------------
@@ -139,11 +143,20 @@ The following are not changeable from the user interface:
   `idxsynonyms` value should be the same string if it is to be used.
 - webui_shortenpaths (1) shorten the folder paths shown in the result list by removing the common
   prefix. The default is to do it, set to 0 to show complete paths.
-- webui_permlinks (0) add the Recoll `rcludi` unique identifier to Preview and Download links so that
-  they become stable and bookmarkable.
+- webui_permlinks (0) add the Recoll `rcludi` unique identifier to Preview and Download links so
+  that they become stable and bookmarkable.
 - webui_res_permlink (0) add a stable link to the result itself (right of `Preview` and `Download`).
 - webui_queryfrag query fragment to append to all user queries (e.g.: -mime:inode/directory to not
   show results which are actually folders).
+- webui_pdfposition (0) if this is set, the download operation of a result pdf document will be
+  modified to try and use the browser support for positionning the document at a given page and with
+  a preset search term. This is done by redirecting the browser and has several consequences:
+  * By default, we reuse the current window, so that you will have to use a middle click for opening
+    a new one, or use the Back button.
+  * This uses a temporary file created in TMPDIR or RECOLL_TMPDIR, and we have no way to know when
+    to delete it, so you will need to arrange for cleaning up the directory from time to time.
+  * This allows downloading files from the temporary directory. A check is done on the file name
+    (rcltmp*).
 
 Running the indexer
 -------------------
